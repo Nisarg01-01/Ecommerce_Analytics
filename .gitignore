@@ -1,0 +1,27 @@
+# Raw Kaggle dataset files stay local
+data/
+
+# Python cache and notebook artifacts
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local environment files
+.venv/
+venv/
+env/
+
+# Editor settings
+.vscode/
+
+# Build and export outputs
+*.csv
+*.parquet
+*.xlsx
+*.pbix
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+        
