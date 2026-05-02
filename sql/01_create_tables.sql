@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS public.olist_order_payments (
 );
 
 CREATE TABLE IF NOT EXISTS public.olist_order_reviews (
-    review_id TEXT PRIMARY KEY,
+    review_id TEXT,
     order_id TEXT,
     review_score INTEGER,
     review_comment_title TEXT,
