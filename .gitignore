@@ -1,6 +1,9 @@
 # Raw Kaggle dataset files stay local
 data/
 
+# Local documentation
+IMPLEMENTATION.md
+
 # Python cache and notebook artifacts
 __pycache__/
 *.pyc
