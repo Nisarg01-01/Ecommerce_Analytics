@@ -1,83 +1,97 @@
 # E-Commerce Operations Analytics
 
-I built this project to practice the kind of end-to-end analytics work used in Data Analyst, Business Analyst, and BI roles: loading raw data, modeling it in SQL, validating the joins, writing analysis queries, and building a dashboard from clean reporting tables.
+This project analyzes the Olist Brazilian E-Commerce dataset, a public marketplace dataset with orders, customers, sellers, products, payments, reviews, and delivery timestamps. I used it to build an end-to-end analytics workflow starting from raw CSV files, loading the data into PostgreSQL, validating the relational model, writing SQL analysis, exploring the results in Python, and building a Tableau dashboard.
 
-The project uses the public [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), which contains marketplace orders, customers, sellers, products, payments, reviews, and delivery timestamps.
+Dataset: [Olist Brazilian E-Commerce on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-## What I Analyzed
+## Project Goal
 
-The main business questions I focused on were:
+The goal was to understand marketplace performance from both a revenue and operations perspective. The analysis focuses on:
 
-- How are revenue and order volume trending month over month?
-- Which product categories and customer states generate the most revenue?
-- Where are late deliveries concentrated?
-- Which sellers have high revenue but also create delivery risk?
-- How do customers behave after their first purchase?
-- How does payment mix change across order value segments?
+- Revenue and order trends over time
+- Product category performance
+- Regional demand by customer state
+- Delivery speed and late delivery patterns
+- Seller performance and operational risk
+- Customer retention by cohort
+- Payment behavior by order value segment
+- Relationship between delivery lateness and review scores
 
-## Tools Used
+## Dataset
 
-- PostgreSQL for database loading, joins, constraints, indexes, and analysis
-- SQL for CTEs, window functions, ranking, cohort analysis, and correlation checks
-- Python with pandas, matplotlib, and seaborn for EDA
-- Tableau for the dashboard
-- Git/GitHub for version control
+The original dataset contains 9 CSV files:
 
-## Project Structure
+- Customers
+- Orders
+- Order items
+- Order payments
+- Order reviews
+- Products
+- Sellers
+- Geolocation
+- Product category translation
 
-```text
-sql/        SQL scripts for schema, loading, validation, analysis, and Tableau views
-notebooks/  Python exploratory analysis
-```
+The raw data is not included in this repository. It is expected to be downloaded from Kaggle and placed in a local `data/` folder.
 
-The raw Kaggle files are not included in the repository. They should be downloaded separately into a local `data/` folder.
+## Implementation
 
-## SQL Pipeline
+I created the PostgreSQL pipeline in stages:
 
-Run the files in this order after creating a PostgreSQL database named `ecommerce_analytics` and placing the CSV files in `data/`:
+1. Created the source tables for all 9 Olist datasets.
+2. Loaded the raw CSV files into PostgreSQL using `\copy`.
+3. Added foreign keys, indexes, and validation checks.
+4. Wrote baseline SQL queries for revenue, categories, states, delivery, reviews, payments, sellers, repeat customers, and order status.
+5. Built advanced SQL analysis using CTEs, window functions, ranking, cohort logic, segmentation, and correlation.
+6. Created dashboard-ready SQL views for Tableau.
+7. Used Python for EDA and chart exports.
 
-```bash
-psql -U postgres -d ecommerce_analytics -f sql/01_create_tables.sql
-psql -U postgres -d ecommerce_analytics -f sql/02_load_data.sql
-psql -U postgres -d ecommerce_analytics -f sql/03_post_load.sql
-psql -U postgres -d ecommerce_analytics -f sql/04_analysis_queries.sql
-psql -U postgres -d ecommerce_analytics -f sql/05_create_views.sql
-psql -U postgres -d ecommerce_analytics -f sql/06_advanced_analysis.sql
-```
+## Key Results
 
-Optional CSV exports for Tableau:
+- Analyzed 98,666 orders across the marketplace.
+- Gross revenue was R$13.65M.
+- Average order value was R$138.37.
+- Average delivery time was 12.44 days.
+- Orders arrived 11.37 days before the estimated delivery date on average.
+- Late delivery rate was 7.78%.
+- Average review score was 4.08 / 5 across 95,830 reviewed orders.
+- Delivery lateness had a negative correlation with review score at -0.2287.
+- SP was the top revenue state with R$5.23M and 41,746 orders.
+- `health_beauty` was the top revenue category with R$1.26M and 8,836 orders.
 
-```bash
-mkdir -p dashboard/exports
-psql -U postgres -d ecommerce_analytics -f sql/07_export_tableau_csvs.sql
-```
-
-## Main SQL Files
-
-- `sql/01_create_tables.sql`: creates the 9 source tables.
-- `sql/02_load_data.sql`: loads the Kaggle CSV files into PostgreSQL.
-- `sql/03_post_load.sql`: adds relationships, indexes, and validation checks.
-- `sql/04_analysis_queries.sql`: baseline business analysis.
-- `sql/05_create_views.sql`: dashboard-ready reporting views.
-- `sql/06_advanced_analysis.sql`: deeper analyses for fulfillment, cohorts, sellers, payments, geography, and reviews.
-- `sql/07_export_tableau_csvs.sql`: exports reporting views to CSV for Tableau Public.
-
-## Dashboard Pages
+## Dashboard
 
 I built the Tableau dashboard around four pages:
 
-- Executive Overview: revenue, order volume, AOV, delivery time, review score, and monthly trends.
-- Fulfillment Operations: late delivery trends, delayed states, and category-level fulfillment metrics.
+- Executive Overview: revenue, orders, average order value, delivery time, review score, and monthly trends.
+- Fulfillment Operations: delayed states, late delivery trend, and category-level fulfillment metrics.
 - Seller Performance: seller revenue concentration, late delivery risk, and seller scorecard.
-- Customer, Payment, and Retention: cohort retention, payment mix, and top categories by state.
+- Customer, Payment, and Retention: cohort retention, payment mix by order value segment, and top categories by state.
 
-Tableau Public cannot publish a live connection to a local PostgreSQL database, so the dashboard can be built from the generated CSV extracts when publishing publicly.
+## Repository Structure
 
-## Current Status
+```text
+sql/        PostgreSQL schema, load scripts, validation, analysis, and dashboard views
+notebooks/  Python exploratory data analysis
+```
 
-- PostgreSQL schema and load scripts are complete.
-- Validation checks and indexes are included.
-- Baseline and advanced SQL analysis scripts are complete.
-- Tableau reporting views and CSV export script are included.
-- Python EDA notebook is included.
-- Tableau workbook is saved locally and will be linked here after publishing.
+## Main Files
+
+- `sql/01_create_tables.sql`: creates the source tables.
+- `sql/02_load_data.sql`: loads the Kaggle CSV files.
+- `sql/03_post_load.sql`: adds relationships, indexes, and validation checks.
+- `sql/04_analysis_queries.sql`: baseline business analysis.
+- `sql/05_create_views.sql`: reporting views for Tableau.
+- `sql/06_advanced_analysis.sql`: advanced SQL analysis.
+- `sql/07_export_tableau_csvs.sql`: CSV exports for dashboard data sources.
+- `notebooks/01_eda.ipynb`: Python EDA and visualizations.
+
+## Tools
+
+- PostgreSQL
+- SQL
+- Python
+- pandas
+- matplotlib
+- seaborn
+- Tableau
+- Git/GitHub
